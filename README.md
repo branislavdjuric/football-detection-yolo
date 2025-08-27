@@ -80,19 +80,91 @@ pip install -r requirements.txt
 ```bash
 # Generate comprehensive evaluation report
 python scripts/improved_evaluation_report.py
-
-# Generate precision-recall analysis
-python scripts/precision-recall.py
 ```
 
 ### Training Models
+
+#### YOLOv5 Training
 ```bash
-# Train YOLOv5
+# Navigate to YOLOv5 directory
 cd yolov5
+
+# Basic training
 python train.py --data ../dataset/data.yaml --weights yolov5s.pt --epochs 100
 
-# Train YOLOv8
-python -m ultralytics train data=../dataset/data.yaml model=yolov8n.pt epochs=100
+# Advanced training with custom parameters
+python train.py \
+    --data ../dataset/data.yaml \
+    --weights yolov5s.pt \
+    --epochs 100 \
+    --batch-size 16 \
+    --img-size 640 \
+    --lr0 0.01 \
+    --momentum 0.937 \
+    --weight-decay 0.0005
+```
+
+#### YOLOv8 Training
+```bash
+# Option 1: Direct Python command
+python -m ultralytics train data=../dataset/data.yaml model=yolov8n.pt epochs=100 imgsz=640 batch=16
+
+# Option 2: Using ultralytics CLI
+ultralytics train data=../dataset/data.yaml model=yolov8n.pt epochs=100 imgsz=640 batch=16
+
+# Option 3: Advanced training with custom parameters
+python -m ultralytics train \
+    data=../dataset/data.yaml \
+    model=yolov8n.pt \
+    epochs=100 \
+    imgsz=640 \
+    batch=16 \
+    lr0=0.01 \
+    weight_decay=0.0005 \
+    save_period=10 \
+    patience=50 \
+    optimizer=AdamW
+```
+
+### Quick Training Examples
+
+#### Basic Training (Recommended for first run)
+```bash
+# YOLOv5
+cd yolov5 && python train.py --data ../dataset/data.yaml --weights yolov5s.pt --epochs 50
+
+# YOLOv8
+python -m ultralytics train data=../dataset/data.yaml model=yolov8n.pt epochs=50
+```
+
+#### Production Training (Full optimization)
+```bash
+# YOLOv5 with full parameters
+cd yolov5 && python train.py \
+    --data ../dataset/data.yaml \
+    --weights yolov5s.pt \
+    --epochs 300 \
+    --batch-size 32 \
+    --img-size 640 \
+    --lr0 0.01 \
+    --momentum 0.937 \
+    --weight-decay 0.0005 \
+    --save-period 10 \
+    --patience 100
+
+# YOLOv8 with full parameters
+python -m ultralytics train \
+    data=../dataset/data.yaml \
+    model=yolov8n.pt \
+    epochs=300 \
+    imgsz=640 \
+    batch=32 \
+    lr0=0.01 \
+    weight_decay=0.0005 \
+    save_period=10 \
+    patience=100 \
+    optimizer=AdamW \
+    cos_lr=True
 ```
 
 ## 📊 Dataset
@@ -160,6 +232,38 @@ python -m ultralytics train data=../dataset/data.yaml model=yolov8n.pt epochs=10
 ### Model Configurations
 - **YOLOv5**: yolov5s.pt pre-trained weights, SGD optimizer, learning rate 0.01
 - **YOLOv8**: yolov8n.pt pre-trained weights, AdamW optimizer, learning rate 0.0001875
+
+### YOLOv8 Training Details
+YOLOv8 uses the ultralytics library and supports multiple training approaches:
+
+**Key Parameters:**
+- `data`: Path to dataset configuration file
+- `model`: Pre-trained model weights (yolov8n.pt, yolov8s.pt, yolov8m.pt, yolov8l.pt, yolov8x.pt)
+- `epochs`: Number of training epochs
+- `imgsz`: Input image size (default: 640)
+- `batch`: Batch size (default: 16)
+- `lr0`: Initial learning rate
+- `weight_decay`: Weight decay for regularization
+- `save_period`: Save checkpoint every N epochs
+
+**Training Output:**
+- Results saved to `runs/detect/train/` directory
+- Includes training curves, confusion matrices, and model weights
+- Best weights saved as `best.pt`
+- Last weights saved as `last.pt`
+
+### Key Differences: YOLOv5 vs YOLOv8 Training
+
+| Aspect | YOLOv5 | YOLOv8 |
+|--------|--------|--------|
+| **Library** | Custom PyTorch implementation | Ultralytics library |
+| **Command** | `python train.py` | `python -m ultralytics train` |
+| **Parameters** | `--data`, `--weights`, `--epochs` | `data=`, `model=`, `epochs=` |
+| **Output Dir** | `runs/train/` | `runs/detect/train/` |
+| **Optimizer** | SGD (default) | AdamW (default) |
+| **Architecture** | Anchor-based | Anchor-free |
+| **Speed** | Faster training | Slower but more accurate |
+| **Memory** | Lower memory usage | Higher memory usage |
 
 ### Hardware Requirements
 - GPU recommended for training
