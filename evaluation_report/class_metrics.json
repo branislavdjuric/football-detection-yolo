@@ -1,0 +1,74 @@
+{
+  "ball": {
+    "YOLOv5": {
+      "Precision": 0,
+      "Recall": 0.0,
+      "F1": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 39
+    },
+    "YOLOv8": {
+      "Precision": 0,
+      "Recall": 0.0,
+      "F1": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 39
+    }
+  },
+  "goalkeeper": {
+    "YOLOv5": {
+      "Precision": 0,
+      "Recall": 0.0,
+      "F1": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 32
+    },
+    "YOLOv8": {
+      "Precision": 1.0,
+      "Recall": 0.5625,
+      "F1": 0.72,
+      "TP": 18,
+      "FP": 0,
+      "FN": 14
+    }
+  },
+  "player": {
+    "YOLOv5": {
+      "Precision": 0.852,
+      "Recall": 0.9988276670574443,
+      "F1": 0.91958985429034,
+      "TP": 852,
+      "FP": 148,
+      "FN": 1
+    },
+    "YOLOv8": {
+      "Precision": 0.9774078478002378,
+      "Recall": 0.9636576787807737,
+      "F1": 0.9704840613931522,
+      "TP": 822,
+      "FP": 19,
+      "FN": 31
+    }
+  },
+  "referee": {
+    "YOLOv5": {
+      "Precision": 0,
+      "Recall": 0.0,
+      "F1": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 101
+    },
+    "YOLOv8": {
+      "Precision": 1.0,
+      "Recall": 0.32673267326732675,
+      "F1": 0.4925373134328358,
+      "TP": 33,
+      "FP": 0,
+      "FN": 68
+    }
+  }
+}
